@@ -412,6 +412,32 @@
   .hero__mark-sub { font-size: .7rem; letter-spacing: .12em; }
 }
 
+/* ---- 7. узкая шапка VS-25: длинное название и кнопка не режутся справа --- */
+@media (max-width: 430px) {
+  .bar:has(.bar__tag) { gap: .5rem; }
+  .bar:has(.bar__tag) .bar__mark {
+    min-width: 0;
+    gap: .4em;
+    font-size: clamp(.82rem, 3.6vw, .96rem);
+  }
+  .bar:has(.bar__tag) .bar__mark > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar:has(.bar__tag) .v-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 .72em;
+    font-size: clamp(.76rem, 3.2vw, .9rem);
+  }
+}
+@media (max-width: 360px) {
+  .bar:has(.bar__tag) { gap: .25rem; }
+  .bar:has(.bar__tag) .bar__mark { gap: .3em; font-size: .78rem; }
+  .bar:has(.bar__tag) .v-btn { padding: 0 .55em; font-size: .72rem; }
+}
+
 </style>
 <style id="gruz-hero">
 /* Авторский первый экран «Переезд играючи!». Работает поверх общего
