@@ -413,6 +413,228 @@
 }
 
 </style>
+<style id="gruz-hero">
+/* Авторский первый экран «Переезд играючи!». Работает поверх общего
+   патча «Кино»: возвращает заголовку масштаб, собирает композицию
+   в тёмный левый блок и освобождает мобильный текст от соседства
+   с маленькой карточкой. */
+
+.v-page #top .hero__scrim {
+  background:
+    linear-gradient(90deg,
+      rgb(12 20 36 / .995) 0%,
+      rgb(12 20 36 / .985) 25%,
+      rgb(12 20 36 / .94) 39%,
+      rgb(12 20 36 / .72) 52%,
+      rgb(12 20 36 / .30) 64%,
+      transparent 75%),
+    linear-gradient(to top,
+      rgb(12 20 36 / .92) 0%,
+      rgb(12 20 36 / .52) 22%,
+      transparent 47%);
+}
+
+.v-page #top .hero__copy {
+  top: auto;
+  bottom: clamp(3.25rem, 10.5svh, 7rem);
+  max-width: min(60rem, 64vw);
+}
+
+.v-page #top .hero__label {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 1.45rem;
+  color: var(--v-accent);
+  opacity: 1;
+  font-size: clamp(.68rem, .58rem + .18vw, .78rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .12em;
+}
+
+.v-page #top .hero__label::before {
+  content: "";
+  flex: 0 0 2.6rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.v-page #top .hero__copy .v-display {
+  max-width: 18ch;
+  font-size: clamp(3rem, 4.55vw, 5.35rem);
+  line-height: .98;
+  letter-spacing: -.03em;
+}
+
+.v-page #top .hero__copy .v-display .v-k:nth-last-child(-n+3) {
+  color: var(--v-accent);
+}
+
+.v-page #top .hero__copy .v-lede {
+  max-width: 44ch;
+  margin-top: clamp(1.15rem, 2.2vh, 1.7rem);
+  color: rgb(243 238 226 / .88);
+  font-size: clamp(1rem, .86rem + .34vw, 1.22rem);
+  line-height: 1.5;
+}
+
+.v-page #top .hero__cta {
+  margin-top: clamp(1.25rem, 2.8vh, 2rem);
+  gap: 1rem 1.9rem;
+}
+
+.v-page #top .hero__cta .v-btn {
+  min-height: 56px;
+  padding: 0 1.8em;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: .005em;
+  box-shadow: 0 14px 36px rgb(5 8 16 / .28), inset 0 1px 0 rgb(255 255 255 / .28);
+}
+
+.v-page #top .hero__tel {
+  color: rgb(243 238 226 / .9);
+  font-size: .98rem;
+}
+
+.v-page #top .hero__note {
+  top: clamp(5.2rem, 9.5vh, 6.8rem);
+  border: 1px solid rgb(243 238 226 / .13);
+  background: rgb(17 27 47 / .82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 54px rgb(5 8 16 / .24);
+}
+
+.v-page #top .hero__card img {
+  border: 4px solid rgb(243 238 226 / .82);
+  box-shadow: 0 32px 66px rgb(5 8 16 / .44);
+}
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .v-page #top .hero__copy {
+    max-width: min(42rem, 63vw);
+  }
+  .v-page #top .hero__copy .v-display {
+    font-size: clamp(2.85rem, 4.9vw, 4rem);
+  }
+}
+
+@media (max-width: 860px) {
+  .v-page #top .hero__card {
+    display: none;
+  }
+  .v-page #top .hero__back img {
+    width: 145%;
+    height: 145%;
+    left: -22.5%;
+    top: -42%;
+    object-position: 50% 50%;
+  }
+  .v-page #top .hero__scrim {
+    background:
+      linear-gradient(to top,
+        rgb(16 26 44 / .985) 0%,
+        rgb(16 26 44 / .94) 20%,
+        rgb(16 26 44 / .78) 36%,
+        rgb(16 26 44 / .46) 50%,
+        rgb(16 26 44 / .12) 64%,
+        transparent 76%);
+  }
+  .v-page #top .hero__note {
+    display: grid;
+    left: var(--v-gutter);
+    right: auto;
+    top: 5.4rem;
+    gap: .12em;
+    padding: .72rem 1rem .78rem;
+    border-radius: 13px;
+    text-align: left;
+    background: rgb(17 27 47 / .72);
+  }
+  .v-page #top .hero__note .v-label {
+    font-size: .61rem;
+    letter-spacing: .15em;
+  }
+  .v-page #top .hero__note .v-nums {
+    font-size: 1rem;
+  }
+  .v-page #top .hero__note .hero__int {
+    color: rgb(243 238 226 / .8);
+    font-size: .76rem;
+  }
+  .v-page #top .hero__copy {
+    top: auto;
+    bottom: clamp(1.5rem, 4svh, 2.5rem);
+    left: var(--v-gutter);
+    right: var(--v-gutter);
+    max-width: none;
+  }
+  .v-page #top .hero__label {
+    gap: .65rem;
+    margin-bottom: 1rem;
+    color: rgb(243 238 226 / .92);
+    font-size: .69rem;
+    line-height: 1.45;
+    letter-spacing: .085em;
+  }
+  .v-page #top .hero__label::before {
+    flex-basis: 1.6rem;
+    background: var(--v-accent);
+  }
+  .v-page #top .hero__copy .v-display {
+    max-width: none;
+    font-size: clamp(2.35rem, 10.2vw, 3.35rem);
+    line-height: 1;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .v-page #top .hero__copy .v-lede {
+    max-width: 39ch;
+    margin-top: 1rem;
+    font-size: clamp(.95rem, .9rem + .26vw, 1.03rem);
+    line-height: 1.48;
+  }
+  .v-page #top .hero__cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .7rem;
+    margin-top: 1.25rem;
+  }
+  .v-page #top .hero__cta .v-btn {
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 1.25em;
+    font-size: 1rem;
+  }
+  .v-page #top .hero__tel {
+    min-height: 24px;
+    font-size: .91rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .v-page .bar { gap: .25rem; }
+  .v-page .bar__mark { font-size: .86rem; }
+  .v-page .bar .v-btn { min-height: 42px; padding: 0 .55em; font-size: .76rem; }
+  .v-page #top .hero__copy {
+    bottom: 1.1rem;
+  }
+  .v-page #top .hero__copy .v-display {
+    font-size: 2.25rem;
+  }
+  .v-page #top .hero__label {
+    font-size: .64rem;
+    letter-spacing: .065em;
+  }
+  .v-page #top .hero__copy .v-lede {
+    font-size: .92rem;
+  }
+}
+
+</style>
 </head>
 <body>
 <div class="v-page">
@@ -454,7 +676,7 @@
 
         <div class="v-copy v-copy--lead hero__copy" data-v-cue="0 0.86 0 0.12">
           <span class="v-label hero__label">Квартирные переезды · мебель и техника · грузчики · упаковка</span>
-          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Переезды и перевозки в Перми - машина к вашему часу</h1>
+          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Квартирные переезды в Перми - машина к вашему часу</h1>
           <p class="v-lede">Назовите маршрут и что везёте - подберём машину и грузчиков, рассчитаем стоимость и согласуем время подачи.</p>
           <div class="hero__cta">
             <a class="v-btn" href="tel:+73422779328" rel="noopener">Рассчитать переезд</a>
