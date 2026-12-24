@@ -330,6 +330,89 @@
     .bar .v-btn { font-size: .8rem; }
   }
 </style>
+<style id="fix-cinema">
+/* Патч-слой для каркаса «Кино» (vibe-sait, templates/<ниша>).
+   Ставится после стилей сайта и лечит повторяющиеся дефекты каркаса:
+   1) масштаб типографики и отступов (иначе на 100% всё крупно и рыхло);
+   2) шапка: фон, блюр и линия сразу, а не только после прокрутки;
+   3) первый экран: текст ставится от шапки вниз, не уезжает под неё и не прыгает;
+   4) финал: блок ровно в экран, подвал виден без уменьшения масштаба;
+   5) отзывы: все цитаты одного кегля (первая карточка просто шире).
+   Ничего не перекрашивает: цвета и шрифты остаются сайта. */
+
+/* ---- 1. общий масштаб ---------------------------------------------------- */
+.v-page {
+  --v-t-xs:   clamp(.72rem, .70rem + .12vw, .78rem);
+  --v-t-sm:   clamp(.82rem, .80rem + .15vw, .90rem);
+  --v-t-base: clamp(.94rem, .92rem + .18vw, 1.02rem);
+  --v-t-lg:   clamp(1.05rem, .98rem + .35vw, 1.25rem);
+  --v-t-xl:   clamp(1.30rem, 1.15rem + .80vw, 1.70rem);
+  --v-t-2xl:  clamp(1.55rem, 1.20rem + 1.30vw, 2.30rem);
+  --v-t-3xl:  clamp(1.90rem, 1.30rem + 1.80vw, 2.90rem);
+  --v-t-4xl:  clamp(2.30rem, 1.40rem + 2.40vw, 3.60rem);
+  --v-section: clamp(2rem, 3.6vw, 3.25rem);
+}
+.v-page .v-display--xl { font-size: clamp(1.45rem, .95rem + 1.65vw, 2.35rem); line-height: 1.16; }
+.v-page .v-display--lg { font-size: clamp(1.25rem, .95rem + 1.25vw, 1.80rem); line-height: 1.18; }
+.v-page .v-display--md { font-size: clamp(1.10rem, .90rem + 0.95vw, 1.50rem); line-height: 1.2; }
+.v-page .v-btn { font-size: .92rem; }
+
+/* ---- 2. шапка одинаковая до и после прокрутки --------------------------- */
+.bar, .bar.is-scrolled {
+  background: color-mix(in oklab, var(--v-canvas) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--v-hair);
+  padding-block: .55rem;
+}
+.bar__mark--logo img { height: 1.9rem; width: auto; }
+.bar__tel { font-size: .95rem; }
+.bar .v-btn { min-height: 42px; padding: 0 1.1em; font-size: .95rem; }
+
+/* ---- 3. первый экран ---------------------------------------------------- */
+.v-page .hero__copy { top: clamp(4.6rem, 22vh, 15rem); bottom: auto; max-width: min(46rem, 56vw); }
+.hero__copy .v-display { font-size: clamp(1.45rem, 1rem + 1.65vw, 2.40rem); }
+.hero__copy .v-lede { font-size: clamp(.95rem, .9rem + .3vw, 1.1rem); max-width: 42ch; margin-top: var(--v-4); }
+.hero__mark { margin-bottom: var(--v-3); }
+.hero__mark-sub { margin-top: .5em; font-size: .78rem; letter-spacing: .2em; }
+.hero__cta { margin-top: var(--v-5); }
+@media (max-height: 820px) {
+  .hero__cover { width: min(18vw, 14rem); }
+  .hero__card { width: min(19vw, 15rem); }
+  .v-page .hero__copy { top: 4.4rem; }
+}
+
+/* ---- 4. финал и подвал -------------------------------------------------- */
+.v-page .close {
+  height: 100svh;
+  min-height: 0;
+  padding-block: clamp(3.5rem, 8vh, 5.5rem) var(--v-4);
+  overflow: hidden;
+}
+.v-page .close__inner { align-self: center; min-height: 0; padding-bottom: var(--v-5); }
+.v-page .close__fig { max-height: 52svh; }
+@media (max-height: 840px) {
+  .v-page .close__fig { max-height: 38svh; width: min(100%, 17rem); }
+  .v-page .close__hint { display: none; }
+  .v-page .close__meta { margin-top: var(--v-4); padding-top: var(--v-3); }
+  .v-page .close__inner { padding-bottom: var(--v-3); }
+}
+
+/* ---- 5. отзывы: одинаковый кегль --------------------------------------- */
+.reviews__text, .reviews__item--big .reviews__text { font-size: var(--v-t-base); line-height: 1.55; }
+
+/* ---- 6. телефон --------------------------------------------------------- */
+@media (max-width: 860px) {
+  .v-page { --v-section: clamp(1.8rem, 5vw, 2.4rem); }
+  .v-page .hero__copy { top: 4.6rem; }
+  .hero__copy .v-display { font-size: clamp(1.35rem, 1rem + 2.2vw, 1.9rem); }
+  .hero__cta { gap: .45rem .5rem; }
+  .hero__cta .v-btn { padding: 0 .95em; font-size: .88rem; min-height: 40px; }
+  .hero__tel { white-space: nowrap; }
+  .hero__mark-sub { font-size: .7rem; letter-spacing: .12em; }
+}
+
+</style>
 </head>
 <body>
 <div class="v-page">
